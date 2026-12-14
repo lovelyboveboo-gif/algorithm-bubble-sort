@@ -7,6 +7,20 @@
 */
 
 // Start coding here
+function sortedByScore(studentsInfo) {
+  const n = studentsInfo.length;
+  for (let i = 0; i < n - 1; i++) { // จำนวนรอบที่ต้องไล่เทียบ
+    for (let j = 0; j < n - 1 - i; j++) { // เทียบคู่ที่ติดกัน โดยไม่ต้องเทียบตัวท้ายที่เรียงเสร็จแล้ว
+      if (studentsInfo[j].score < studentsInfo[j + 1].score) { // สลับเมื่อคะแนนตัวซ้ายน้อยกว่าตัวขวา (มากไปน้อย)
+        // สลับทั้ง Object ไม่ใช่แค่ score
+        let temp = studentsInfo[j];
+        studentsInfo[j] = studentsInfo[j + 1];
+        studentsInfo[j + 1] = temp;
+      }
+    }
+  }
+  return studentsInfo;
+}
 
 const studentsInfo = [
   { firstname: "John", lastname: "Doe", score: 85 },
